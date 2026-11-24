@@ -92,7 +92,8 @@ def find_variants(
                     "warning": True,
                     "message": f"""Number of found variants limited to
                     {variant_number_limit} for {base} request.
-                    Only the first 100k variants found by your request will be showed.""",
+                    Only the first {variant_number_limit} variants found by your request
+                    will be showed.""",
                     "results": results_df.collect().to_dicts(),
                 }
             else:
