@@ -1,4 +1,4 @@
 install:
-	pip install uv fastapi[standard] duckdb polars pyarrow
+	pip install -r requirements.txt
 run:
 	uv run fastapi dev melete.py

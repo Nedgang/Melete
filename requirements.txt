@@ -1,0 +1,5 @@
+uv
+fastapi[standard]
+duckdb
+polars
+pyarrow
