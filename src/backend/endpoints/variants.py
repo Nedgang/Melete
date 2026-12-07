@@ -35,7 +35,7 @@ def find_variants(
     in_gnomad: bool = False,
     pass_gnomad: bool = False,
 ) -> dict:
-    variant_number_limit = 100000
+    variant_number_limit = 30000
     answer = {}
     for base in variant_type:
         if os.path.isdir(f"../Mneme/{base}"):
