@@ -79,13 +79,13 @@ def find_variants(
             # Complete the basic request with additional filters
             if additional_filters == []:
                 results_df = duckdb.sql(
-                    variant_base_sql + f"LIMIT {variant_number_limit} "
+                    variant_base_sql + f" LIMIT {variant_number_limit} "
                 ).pl(lazy=True)
             else:
                 results_df = duckdb.sql(
                     variant_base_sql
                     + f" AND {' AND '.join(additional_filters)}"
-                    + f"LIMIT {variant_number_limit} "
+                    + f" LIMIT {variant_number_limit} "
                 ).pl(lazy=True)
             if results_df.select(pl.len()).collect().item() == variant_number_limit:
                 answer[base] = {
