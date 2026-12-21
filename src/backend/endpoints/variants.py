@@ -50,7 +50,7 @@ def find_variants(
                 additional_filters.append(f"id = '{id}'")
             if only_pass:
                 additional_filters.append("FILTER = 'PASS'")
-            if start is not None or stop is not None:
+            if start is not None and stop is not None:
                 additional_filters.append(f"pos BETWEEN {start} AND {stop}")
             # Those are linked, use the biggest one instead of multiple at the same time.
             # Filters on the variant link to gnomAD
