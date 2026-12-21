@@ -28,8 +28,8 @@ def find_variants(
     impact: Annotated[list[str] | None, Query()] = None,
     feature: Annotated[list[str] | None, Query()] = None,
     gene: str = "",
-    start: int = 0,
-    stop: int = 0,
+    start: int | None = None,
+    stop: int | None = None,
     only_pass: bool = False,
     gnomad_regions: bool = False,
     in_gnomad: bool = False,
@@ -50,7 +50,7 @@ def find_variants(
                 additional_filters.append(f"id = '{id}'")
             if only_pass:
                 additional_filters.append("FILTER = 'PASS'")
-            if start != 0 or stop != 0:
+            if start is not None or stop is not None:
                 additional_filters.append(f"pos BETWEEN {start} AND {stop}")
             # Those are linked, use the biggest one instead of multiple at the same time.
             # Filters on the variant link to gnomAD
