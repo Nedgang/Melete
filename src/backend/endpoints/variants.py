@@ -75,7 +75,21 @@ def find_variants(
                 )
             if gene != "":
                 additional_filters.append(f"csq_SYMBOL = '{gene.strip()}'")
-
+                # If the only searched additionnal thing is the gene, the variant limit
+                # is upped to 200k to be sure that we see all the associated variants.
+                if (
+                    id == ""
+                    and not only_pass
+                    and start is None
+                    and stop is None
+                    and not pass_gnomad
+                    and not in_gnomad
+                    and not gnomad_regions
+                    and csq is None
+                    and impact is None
+                    and feature is None
+                ):
+                    variant_number_limit = 200000
             # Complete the basic request with additional filters
             if additional_filters == []:
                 results_df = duckdb.sql(
